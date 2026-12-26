@@ -25,6 +25,9 @@
       --muted: #60606b;
       --accent: #2563eb;
       --tag: #f4f4f5;
+      --primary: #18181b;
+      --primary-text: #ffffff;
+      --primary-hover: #3f3f46;
     }
 
     :root[data-theme="dark"] {
@@ -36,6 +39,9 @@
       --muted: #a1a1aa;
       --accent: #82aaff;
       --tag: #24252a;
+      --primary: #f4f4f5;
+      --primary-text: #18181b;
+      --primary-hover: #d4d4d8;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -48,6 +54,9 @@
         --muted: #a1a1aa;
         --accent: #82aaff;
         --tag: #24252a;
+        --primary: #f4f4f5;
+        --primary-text: #18181b;
+        --primary-hover: #d4d4d8;
       }
     }
 
@@ -64,9 +73,9 @@
     }
 
     main {
-      width: min(100% - 2.5rem, 760px);
+      width: min(92%, 1140px);
       margin: 0 auto;
-      padding: 3rem 0 4rem;
+      padding: clamp(1.25rem, 4vw, 3.5rem) 0 clamp(2.5rem, 6vw, 5rem);
     }
 
     header {
@@ -74,18 +83,12 @@
       align-items: center;
       justify-content: flex-end;
       gap: 1rem;
-      padding-bottom: 1.25rem;
+      padding-bottom: clamp(0.75rem, 2vw, 1.5rem);
       border-bottom: 1px solid var(--border);
     }
 
     h2, h3, p {
       margin: 0;
-    }
-
-    .header-links {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
     }
 
     a {
@@ -102,24 +105,20 @@
       outline-offset: 3px;
     }
 
-    .profile-link {
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
     button {
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0.35rem 0.65rem;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
       background: var(--surface);
       color: var(--text);
       font: inherit;
-      font-size: 0.8rem;
+      font-size: clamp(0.8rem, 0.75rem + 0.15vw, 0.9rem);
       cursor: pointer;
     }
 
     section {
-      margin-top: 2rem;
+      margin-top: clamp(1.5rem, 3.5vw, 3rem);
     }
 
     .section-header {
@@ -127,52 +126,53 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
     }
 
     h2 {
-      font-size: 1.1rem;
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.4rem);
       letter-spacing: -0.025em;
     }
 
     .section-stack {
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: clamp(0.8rem, 0.75rem + 0.15vw, 0.9rem);
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: clamp(0.75rem, 2vw, 1.5rem);
     }
 
     .card {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.45rem;
-      padding: 1rem;
+      gap: clamp(0.45rem, 1vw, 0.8rem);
+      padding: clamp(1rem, 2.5vw, 2rem);
       border: 1px solid var(--border);
       border-radius: 9px;
       background: var(--surface);
     }
 
     h3 {
-      font-size: 1rem;
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
       font-weight: 600;
     }
 
     .card-heading {
       display: flex;
       width: 100%;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 0.5rem;
     }
 
-    .code-label, .live-link {
+    .code-label {
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       white-space: nowrap;
     }
 
@@ -181,15 +181,37 @@
     }
 
     .live-link {
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.1rem 0.4rem;
-      background: var(--tag);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: clamp(0.8rem, 0.75rem + 0.15vw, 0.9rem);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .live-link::before {
+      content: "";
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .live-link:hover {
+      background: var(--primary-hover);
+      color: var(--primary-text);
     }
 
     .card-desc {
       color: var(--muted);
-      font-size: 0.875rem;
+      font-size: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
     }
 
     .tags {
@@ -208,11 +230,7 @@
       font-size: 0.72rem;
     }
 
-    @media (max-width: 560px) {
-      main {
-        padding-top: 1.5rem;
-      }
-
+    @media (width < 640px) {
       .grid {
         grid-template-columns: 1fr;
       }
@@ -222,10 +240,7 @@
 <body>
   <main>
     <header>
-      <div class="header-links">
-        <a class="profile-link" href="https://github.com/NairiGy">GitHub ↗</a>
-        <button id="themeToggle" type="button" aria-label="Dark theme" aria-pressed="false">Dark mode</button>
-      </div>
+      <button id="themeToggle" type="button" aria-label="Dark theme" aria-pressed="false">Dark mode</button>
     </header>
 
     <section aria-labelledby="backend-title">
@@ -237,7 +252,7 @@
         <article class="card">
           <div class="card-heading">
             <h3><a href="https://github.com/NairiGy/hookrelay">HookRelay <span class="code-label">Code ↗</span></a></h3>
-            <a class="live-link" href="https://hookrelay-replay-at7j.onrender.com/" aria-label="HookRelay live demo">Live ↗</a>
+            <a class="live-link" href="https://hookrelay-replay-at7j.onrender.com/" aria-label="HookRelay live demo">Live Demo ↗</a>
           </div>
           <p class="card-desc">Failed webhook replay and processing verification.</p>
           <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Queues</span><span class="tag">Webhooks</span></div>
@@ -245,7 +260,7 @@
         <article class="card">
           <div class="card-heading">
             <h3><a href="https://github.com/NairiGy/snake-arena">Snake Arena <span class="code-label">Code ↗</span></a></h3>
-            <a class="live-link" href="https://snake-arena-5zgx.onrender.com/" aria-label="Snake Arena live demo">Live ↗</a>
+            <a class="live-link" href="https://snake-arena-5zgx.onrender.com/" aria-label="Snake Arena live demo">Live Demo ↗</a>
           </div>
           <p class="card-desc">Real-time multiplayer Snake with a Go server.</p>
           <div class="tags"><span class="tag">Go</span><span class="tag">WebSockets</span><span class="tag">Python</span><span class="tag">TypeScript</span></div>
