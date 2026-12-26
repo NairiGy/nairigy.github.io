@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nairi's backend and game development portfolio.">
+  <title>Nairi · Projects</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // The system theme still works when storage is unavailable.
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fafafa;
+      --surface: #ffffff;
+      --border: #e4e4e7;
+      --text: #18181b;
+      --muted: #60606b;
+      --accent: #2563eb;
+      --tag: #f4f4f5;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #101114;
+      --surface: #18191d;
+      --border: #303137;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #82aaff;
+      --tag: #24252a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --background: #101114;
+        --surface: #18191d;
+        --border: #303137;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #82aaff;
+        --tag: #24252a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(100% - 2.5rem, 760px);
+      margin: 0 auto;
+      padding: 3rem 0 4rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .profile-link {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    section {
+      margin-top: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      letter-spacing: -0.025em;
+    }
+
+    .section-stack {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+      padding-top: 0.25rem;
+    }
+
+    .tag {
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      background: var(--tag);
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    @media (max-width: 560px) {
+      main {
+        padding-top: 1.5rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Nairi</h1>
+      <div class="header-links">
+        <a class="profile-link" href="https://github.com/NairiGy">GitHub ↗</a>
+        <button id="themeToggle" type="button" aria-label="Dark theme" aria-pressed="false">Dark mode</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="backend-title">
+      <div class="section-header">
+        <h2 id="backend-title">Backend Development</h2>
+        <span class="section-stack">TypeScript · Go</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="https://github.com/NairiGy/hookrelay">HookRelay ↗</a></h3>
+          <p class="card-desc">Failed webhook replay and processing verification.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Webhooks</span></div>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/NairiGy/snake-arena">Snake Arena ↗</a></h3>
+          <p class="card-desc">Real-time multiplayer Snake with a Go server.</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">WebSockets</span><span class="tag">TypeScript</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="game-title">
+      <div class="section-header">
+        <h2 id="game-title">Game Development</h2>
+        <span class="section-stack">Unity · C#</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="https://github.com/NairiGy/ArmyRoguelike">ArmyRoguelike ↗</a></h3>
+          <p class="card-desc">Turn-based tactical roguelike.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span></div>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/NairiGy/stealth-raider-ai">Stealth Raider AI ↗</a></h3>
+          <p class="card-desc">Enemy stealth and detection AI demo.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span></div>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/NairiGy/Tanks">Tanks ↗</a></h3>
+          <p class="card-desc">Multiplayer top-down tank combat.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Mirror</span></div>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/NairiGy/sci-fi-shooter">Sci-Fi Shooter ↗</a></h3>
+          <p class="card-desc">Third-person sci-fi shooter.</p>
+          <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">URP</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function updateThemeButton() {
+      const isDark = root.dataset.theme === "dark" ||
+        (!root.dataset.theme && systemDark.matches);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = themeToggle.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+      root.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem("portfolio-theme", nextTheme);
+      } catch {
+        // Keep the selected theme for this page session.
+      }
+      updateThemeButton();
+    });
+
+    systemDark.addEventListener("change", updateThemeButton);
+    updateThemeButton();
+  </script>
+</body>
+</html>
