@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nairi's backend and game development portfolio.">
-  <title>Nairi · Projects</title>
+  <meta name="description" content="Backend and game development projects.">
+  <title>Projects</title>
   <script>
     try {
       const savedTheme = localStorage.getItem("portfolio-theme");
@@ -72,19 +72,14 @@
     header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 1rem;
       padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
     }
 
-    h1, h2, h3, p {
+    h2, h3, p {
       margin: 0;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      letter-spacing: -0.04em;
     }
 
     .header-links {
@@ -167,6 +162,31 @@
       font-weight: 600;
     }
 
+    .card-heading {
+      display: flex;
+      width: 100%;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .code-label, .live-link {
+      color: var(--muted);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    a:hover .code-label {
+      color: var(--accent);
+    }
+
+    .live-link {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      background: var(--tag);
+    }
+
     .card-desc {
       color: var(--muted);
       font-size: 0.875rem;
@@ -202,7 +222,6 @@
 <body>
   <main>
     <header>
-      <h1>Nairi</h1>
       <div class="header-links">
         <a class="profile-link" href="https://github.com/NairiGy">GitHub ↗</a>
         <button id="themeToggle" type="button" aria-label="Dark theme" aria-pressed="false">Dark mode</button>
@@ -216,14 +235,22 @@
       </div>
       <div class="grid">
         <article class="card">
-          <h3><a href="https://github.com/NairiGy/hookrelay">HookRelay ↗</a></h3>
+          <div class="card-heading">
+            <h3><a href="https://github.com/NairiGy/hookrelay">HookRelay <span class="code-label">Code ↗</span></a></h3>
+            <!-- TODO: Replace # with the deployed HookRelay demo URL. -->
+            <a class="live-link" href="#" aria-label="HookRelay live demo">Live ↗</a>
+          </div>
           <p class="card-desc">Failed webhook replay and processing verification.</p>
-          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Webhooks</span></div>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Queues</span><span class="tag">Webhooks</span></div>
         </article>
         <article class="card">
-          <h3><a href="https://github.com/NairiGy/snake-arena">Snake Arena ↗</a></h3>
+          <div class="card-heading">
+            <h3><a href="https://github.com/NairiGy/snake-arena">Snake Arena <span class="code-label">Code ↗</span></a></h3>
+            <!-- TODO: Replace # with the deployed Snake Arena demo URL. -->
+            <a class="live-link" href="#" aria-label="Snake Arena live demo">Live ↗</a>
+          </div>
           <p class="card-desc">Real-time multiplayer Snake with a Go server.</p>
-          <div class="tags"><span class="tag">Go</span><span class="tag">WebSockets</span><span class="tag">TypeScript</span></div>
+          <div class="tags"><span class="tag">Go</span><span class="tag">WebSockets</span><span class="tag">Python</span><span class="tag">TypeScript</span></div>
         </article>
       </div>
     </section>
